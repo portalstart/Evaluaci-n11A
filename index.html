@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación de Programación en Roblox</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .code-block {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+        .frozen-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            color: white;
+            z-index: 1000;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen font-sans">
+
+    <!-- Bloqueo de Pantalla -->
+    <div id="frozenScreen" class="frozen-overlay">
+        <h1 class="text-4xl font-bold mb-4 text-red-500">SISTEMA CONGELADO</h1>
+        <p class="text-xl">Se detectó salida de la ventana de evaluación.</p>
+        <p class="mt-4 text-gray-400">Por favor, contacta con el docente para continuar.</p>
+    </div>
+
+    <div class="max-w-4xl mx-auto py-10 px-4">
+        <!-- Encabezado -->
+        <header class="bg-indigo-700 text-white p-6 rounded-t-xl shadow-lg">
+            <h1 class="text-3xl font-bold italic tracking-tight">Evaluación Roblox Studio</h1>
+            <p class="mt-1 opacity-90">Análisis de Scripts de Juego</p>
+        </header>
+
+        <!-- Formulario de Datos -->
+        <div id="setupForm" class="bg-white p-8 rounded-b-xl shadow-md mb-6 border-x border-b border-gray-200">
+            <h2 class="text-xl font-semibold mb-4 text-gray-800 border-b pb-2">Información del Estudiante</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-sm font-bold text-gray-600 uppercase">Nombre Completo</label>
+                    <input type="text" id="studentName" class="mt-1 block w-full border border-gray-300 rounded-md p-2 outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-600 uppercase">Grado</label>
+                    <input type="text" id="studentGrade" class="mt-1 block w-full border border-gray-300 rounded-md p-2 outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-600 uppercase">Sección</label>
+                    <input type="text" id="studentSection" class="mt-1 block w-full border border-gray-300 rounded-md p-2 outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+            </div>
+            
+            <div class="mt-6 p-4 bg-yellow-50 border-l-4 border-yellow-500 text-yellow-800">
+                <p class="font-bold mb-1 italic">⚠️ ADVERTENCIA DE SEGURIDAD:</p>
+                <p class="text-sm">Si sales de esta ventana o cambias de pestaña, la evaluación se bloqueará automáticamente.</p>
+            </div>
+
+            <button onclick="startExam()" class="mt-6 w-full bg-indigo-600 text-white font-black py-4 rounded-lg hover:bg-indigo-700 transition duration-300 uppercase tracking-widest">
+                Comenzar Evaluación
+            </button>
+        </div>
+
+        <!-- Preguntas del Examen -->
+        <div id="examContainer" class="hidden space-y-8">
+            <form id="quizForm">
+                
+                <!-- PREGUNTA 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-8 border-indigo-500">
+                    <p class="font-bold text-lg mb-3">1. ¿Qué hace este fragmento de código cuando un jugador entra al servidor?</p>
+                    <div class="code-block">
+game.Players.PlayerAdded:Connect(function(player)
+    local leaderstats = Instance.new("Folder")
+    leaderstats.Name = "leaderstats"
+    leaderstats.Parent = player
+end)
+                    </div>
+                    <div class="space-y-2 mt-4">
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 border border-transparent hover:border-gray-200 cursor-pointer">
+                            <input type="radio" name="q1" value="0" class="h-4 w-4">
+                            <span>Crea una moneda física en el mapa del juego.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 border border-transparent hover:border-gray-200 cursor-pointer">
+                            <input type="radio" name="q1" value="10" class="h-4 w-4">
+                            <span>Crea una carpeta de estadísticas para el jugador llamada "leaderstats".</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 border border-transparent hover:border-gray-200 cursor-pointer">
+                            <input type="radio" name="q1" value="0" class="h-4 w-4">
+                            <span>Elimina al jugador del servidor inmediatamente.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- PREGUNTA 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-8 border-indigo-500">
+                    <p class="font-bold text-lg mb-3">2. ¿Cuál es el propósito de la línea <code class="bg-gray-100 px-1 italic">moneda:Destroy()</code> en el script de recolección?</p>
+                    <div class="code-block">
+if jugador then
+    jugador.leaderstats.Monedas.Value += 1
+    moneda:Destroy()
+end
+                    </div>
+                    <div class="space-y-2 mt-4">
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 border border-transparent hover:border-gray-200 cursor-pointer">
+                            <input type="radio" name="q2" value="10" class="h-4 w-4">
+                            <span>Hacer que la moneda desaparezca del juego después de ser tocada.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 border border-transparent hover:border-gray-200 cursor-pointer">
+                            <input type="radio" name="q2" value="0" class="h-4 w-4">
+                            <span>Reiniciar el contador de monedas a cero.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 border border-transparent hover:border-gray-200 cursor-pointer">
+                            <input type="radio" name="q2" value="0" class="h-4 w-4">
+                            <span>Crear una copia de la moneda en la mochila del jugador.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- PREGUNTA 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-8 border-indigo-500">
+                    <p class="font-bold text-lg mb-3">3. En el código del bloque trampa, ¿cómo detecta el script si lo que tocó el bloque es realmente un personaje?</p>
+                    <div class="code-block">
+local function alTocar(objeto)
+    local personaje = objeto.Parent
+    local humanoide = personaje:FindFirstChild("Humanoid")
+    if humanoide then
+        humanoide.Health = 0
+    end
+end
+                    </div>
+                    <div class="space-y-2 mt-4">
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 border border-transparent hover:border-gray-200 cursor-pointer">
+                            <input type="radio" name="q3" value="0" class="h-4 w-4">
+                            <span>Buscando una variable llamada "Moneda".</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 border border-transparent hover:border-gray-200 cursor-pointer">
+                            <input type="radio" name="q3" value="10" class="h-4 w-4">
+                            <span>Buscando un objeto hijo llamado "Humanoid".</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 border border-transparent hover:border-gray-200 cursor-pointer">
+                            <input type="radio" name="q3" value="0" class="h-4 w-4">
+                            <span>Verificando si el color del bloque es negro.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- PREGUNTA 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-8 border-indigo-500">
+                    <p class="font-bold text-lg mb-3">4. ¿Qué propiedades se le copian al "nuevoBloque" del bloque original antes de ser destruido?</p>
+                    <div class="code-block">
+local nuevoBloque = Instance.new("Part")
+nuevoBloque.Size = bloque.Size
+nuevoBloque.Position = bloque.Position
+nuevoBloque.Anchored = true
+                    </div>
+                    <div class="space-y-2 mt-4">
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 border border-transparent hover:border-gray-200 cursor-pointer">
+                            <input type="radio" name="q4" value="0" class="h-4 w-4">
+                            <span>Solo el Color y el Nombre.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 border border-transparent hover:border-gray-200 cursor-pointer">
+                            <input type="radio" name="q4" value="10" class="h-4 w-4">
+                            <span>El tamaño (Size) y la posición (Position).</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 border border-transparent hover:border-gray-200 cursor-pointer">
+                            <input type="radio" name="q4" value="0" class="h-4 w-4">
+                            <span>La Salud y la Velocidad.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- PREGUNTA 5 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-8 border-indigo-500">
+                    <p class="font-bold text-lg mb-3">5. ¿De qué color será el nuevo bloque que aparece en la ZonaPeligrosa?</p>
+                    <div class="code-block">
+nuevoBloque.Color = Color3.fromRGB(0,0,0)
+nuevoBloque.Name = "ZonaPeligrosa"
+                    </div>
+                    <div class="space-y-2 mt-4">
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 border border-transparent hover:border-gray-200 cursor-pointer">
+                            <input type="radio" name="q5" value="0" class="h-4 w-4">
+                            <span>Rojo (255, 0, 0)</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 border border-transparent hover:border-gray-200 cursor-pointer">
+                            <input type="radio" name="q5" value="10" class="h-4 w-4">
+                            <span>Negro (0, 0, 0)</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 border border-transparent hover:border-gray-200 cursor-pointer">
+                            <input type="radio" name="q5" value="0" class="h-4 w-4">
+                            <span>Verde (0, 255, 0)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- PREGUNTA 6 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-8 border-indigo-500">
+                    <p class="font-bold text-lg mb-3">6. ¿Qué evento se utiliza al final de los scripts para activar las funciones al tocar los objetos?</p>
+                    <div class="code-block">
+moneda.Touched:Connect(recolectar)
+bloque.Touched:Connect(alTocar)
+                    </div>
+                    <div class="space-y-2 mt-4">
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 border border-transparent hover:border-gray-200 cursor-pointer">
+                            <input type="radio" name="q6" value="10" class="h-4 w-4">
+                            <span>Touched</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 border border-transparent hover:border-gray-200 cursor-pointer">
+                            <input type="radio" name="q6" value="0" class="h-4 w-4">
+                            <span>Connect</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-2 rounded hover:bg-gray-50 border border-transparent hover:border-gray-200 cursor-pointer">
+                            <input type="radio" name="q6" value="0" class="h-4 w-4">
+                            <span>PlayerAdded</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="pb-10">
+                    <button type="button" onclick="calculateScore()" class="w-full bg-indigo-700 text-white font-bold py-4 rounded-xl hover:bg-indigo-800 shadow-xl transition-all active:scale-95">
+                        Finalizar y Calificar
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Resultados -->
+        <div id="resultCard" class="hidden bg-white p-10 rounded-xl shadow-2xl text-center border-t-8 border-indigo-600">
+            <h2 class="text-3xl font-black text-gray-800 mb-2">Resultado Final</h2>
+            <p id="resultIdentity" class="text-gray-500 font-medium mb-6"></p>
+            
+            <div class="inline-block bg-gray-100 px-10 py-5 rounded-full mb-8 border-2 border-indigo-100">
+                <span id="finalScore" class="text-5xl font-black text-indigo-700">0</span>
+                <span class="text-2xl text-gray-400 font-bold"> / 60</span>
+            </div>
+
+            <div id="feedback" class="text-xl font-bold italic mb-8 text-gray-700"></div>
+            
+            <button onclick="window.location.reload()" class="bg-gray-200 text-gray-700 px-6 py-2 rounded hover:bg-gray-300">
+                Reiniciar Formulario
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let examRunning = false;
+
+        // --- SISTEMA DE BLOQUEO ---
+        window.onblur = function() {
+            if (examRunning) {
+                examRunning = false;
+                document.getElementById('frozenScreen').style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        };
+
+        // --- FUNCIONES EXAMEN ---
+        function startExam() {
+            const n = document.getElementById('studentName').value;
+            const g = document.getElementById('studentGrade').value;
+            const s = document.getElementById('studentSection').value;
+
+            if (!n || !g || !s) {
+                alert("Completa tus datos personales.");
+                return;
+            }
+
+            document.getElementById('setupForm').style.display = 'none';
+            document.getElementById('examContainer').classList.remove('hidden');
+            examRunning = true;
+            window.scrollTo(0,0);
+        }
+
+        function calculateScore() {
+            if (!examRunning) return;
+            
+            const form = document.getElementById('quizForm');
+            const answers = new FormData(form);
+            let score = 0;
+            let count = 0;
+
+            for (let val of answers.values()) {
+                score += parseInt(val);
+                count++;
+            }
+
+            showResults(score);
+        }
+
+        function showResults(score) {
+            examRunning = false;
+            document.getElementById('examContainer').classList.add('hidden');
+            document.getElementById('resultCard').classList.remove('hidden');
+
+            const n = document.getElementById('studentName').value;
+            const g = document.getElementById('studentGrade').value;
+            const s = document.getElementById('studentSection').value;
+
+            document.getElementById('resultIdentity').innerText = `${n} | ${g} - ${s}`;
+            document.getElementById('finalScore').innerText = score;
+
+            const f = document.getElementById('feedback');
+            if (score >= 50) f.innerText = "¡Excelente dominio de los scripts!";
+            else if (score >= 30) f.innerText = "Buen intento, revisa los detalles del código.";
+            else f.innerText = "Debes repasar las funciones y eventos de Roblox.";
+
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
